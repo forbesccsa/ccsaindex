@@ -1,0 +1,21 @@
+.cert-form{display:flex;flex-wrap:wrap;gap:12px}
+.cert-form input{flex:1 1 260px;padding:14px;border:1px solid var(--ink)}
+.button:disabled{opacity:.4;cursor:default}
+.cert{container-type:inline-size;width:100%;max-width:1000px;margin:24px auto;background:#fffefa;color:var(--ink);text-align:center}
+.cert-inner{aspect-ratio:297/210;border:1.2cqw solid var(--ink);outline:.3cqw solid var(--orange);outline-offset:-2.4cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5cqw;font-family:Georgia,serif}
+.cert p{margin:.6cqw 0;font-size:1.8cqw}
+.cert-logos{display:flex;gap:3cqw;align-items:center}
+.cert-logos img{height:9cqw;width:auto}.cert-logos .college{max-width:28cqw;object-fit:contain}
+.cert h3{font-size:4.6cqw;margin:1cqw 0}
+.cert .cert-name{font-size:4.4cqw;color:var(--orange);border-bottom:.2cqw solid var(--line);padding:0 4cqw;overflow-wrap:anywhere}
+.cert .cert-text{max-width:74cqw;line-height:1.6}
+.cert .cert-quote{font-style:italic;margin-top:2cqw}
+.cert-note{text-align:center;font-weight:700}
+@media print{
+@page{size:A4 landscape;margin:8mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff}
+.topline,header,footer,.no-print{display:none!important}
+.section{padding:0}.shell{padding:0;max-width:none}
+.cert{width:265mm;max-width:none;margin:0 auto}
+}

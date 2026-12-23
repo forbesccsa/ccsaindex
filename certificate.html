@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Forbes CCSA, a student-led community at Forbes College, Chitwan."><title>Certificate | Forbes CCSA</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/certificate.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<section class="section"><div class="shell">
+<div class="section-head no-print"><div><div class="overline">Member recognition</div><h2>Your certificate.</h2></div></div>
+<form class="cert-form no-print" id="certForm"><input id="certName" required maxlength="60" placeholder="Your full name" aria-label="Your full name"><input id="collegeId" required maxlength="40" placeholder="College ID (starts with NP)" aria-label="College ID number"><button class="button">CREATE CERTIFICATE</button><button class="button alt" type="button" id="certPrint" disabled>SAVE AS PDF</button></form>
+<p class="no-print" id="certStatus" aria-live="polite"></p>
+<div class="cert" id="certificate" hidden><div class="cert-inner">
+<div class="cert-logos"><img src="assets/logo.png" alt="Forbes CCSA logo"><img class="college" src="assets/collegelogo.jpeg" alt="Forbes College logo"></div>
+<p class="cert-club">Forbes Cyber Crime and Security Awareness Club</p>
+<h3>Certificate of Contribution</h3>
+<p>This is to certify that</p>
+<p class="cert-name" id="certOut">Your Name</p>
+<p class="cert-text">has contributed their to Forbes CCSA at Forbes College, Chitwan. We sincerely appreciate the time, effort and team spirit given to building a safer and more aware digital community.</p>
+<p class="cert-quote">Awaring today for Secure tomorrow.</p>
+</div></div>
+<p class="cert-note no-print">For a physical copy, please contact your admin.</p>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="js/layout.js"></script>
+<script src="data/certificates.js"></script>
+<script src="js/certificate.js"></script>
+</body>
+</html>
