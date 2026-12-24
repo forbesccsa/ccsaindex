@@ -10,8 +10,9 @@
 <div id="site-header"></div>
 <main>
 <section class="section"><div class="shell">
-<div class="section-head no-print"><div><div class="overline">Member recognition</div><h2>Your certificate.</h2></div></div>
-<form class="cert-form no-print" id="certForm"><input id="certName" required maxlength="60" placeholder="Your full name" aria-label="Your full name"><input id="collegeId" required maxlength="40" placeholder="College ID (starts with NP)" aria-label="College ID number"><button class="button">CREATE CERTIFICATE</button><button class="button alt" type="button" id="certPrint" disabled>SAVE AS PDF</button></form>
+<div class="section-head no-print"><div><h2>Your certificate.</h2></div></div>
+<form class="cert-form no-print" id="certForm"><input id="certName" required maxlength="60" placeholder="Your full name" aria-label="Your full name"><input id="accessCode" type="password" required autocomplete="off" maxlength="64" placeholder="Access code" aria-label="Access code"><button class="button" type="submit">CREATE CERTIFICATE</button><button class="button alt" type="button" id="certPrint" disabled>SAVE AS PDF</button></form>
+<p class="no-print">Your president will share the access code at the end of the tenure. If you have not received it, <a href="mailto:president.ccsa@forbescollege.edu.np">email your president</a>.</p>
 <p class="no-print" id="certStatus" aria-live="polite"></p>
 <div class="cert" id="certificate" hidden><div class="cert-inner">
 <div class="cert-logos"><img src="assets/logo.png" alt="Forbes CCSA logo"><img class="college" src="assets/collegelogo.jpeg" alt="Forbes College logo"></div>

@@ -100,6 +100,8 @@ footer a:hover{color:white}
 .hero-art{min-height:310px}
 .orb{width:190px;height:190px;box-shadow:25px 25px 0 var(--ink)}
 .orb span{font-size:70px}
+.about-grid{grid-template-columns:1fr;gap:24px;min-height:0}
+.contact{grid-template-columns:1fr;gap:36px}
 .section-head{display:block}
 .section-head p{margin-top:20px}
 .event{grid-template-columns:1fr;gap:10px}
@@ -300,4 +302,40 @@ footer a:hover{color:white}
 .swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
 .swipe>*{flex:0 0 82%;scroll-snap-align:start}
 .swipe-hint{display:block;font-size:12px;color:var(--muted)}
+}
+.theme-toggle{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:19px}
+.theme-toggle:hover{border-color:var(--orange);color:var(--orange)}
+:root[data-theme="dark"]{--paper:#13232c;--line:#3a4b54;--muted:#a9b7bf;--white:#1e303a}
+:root[data-theme="dark"] body{color:#e8edf0}
+:root[data-theme="dark"] header{background:#13232cf2}
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .hamb,
+:root[data-theme="dark"] .button.alt{color:#e8edf0;border-color:#61727b}
+:root[data-theme="dark"] .lead,
+:root[data-theme="dark"] .about-grid p,
+:root[data-theme="dark"] .charter-layout p{color:var(--muted)}
+:root[data-theme="dark"] .section--tint,
+:root[data-theme="dark"] .section--alt{background:#192a34}
+:root[data-theme="dark"] .hero-art,
+:root[data-theme="dark"] .achievement article,
+:root[data-theme="dark"] .team-card.advisors,
+:root[data-theme="dark"] .gallery figure{background:#20343e}
+:root[data-theme="dark"] .hero-art:before{border-color:#61727b}
+:root[data-theme="dark"] .ticker,
+:root[data-theme="dark"] .team-heading{border-color:#a9b7bf}
+:root[data-theme="dark"] .team-heading span:last-child,
+:root[data-theme="dark"] .team-card-head b,
+:root[data-theme="dark"] .win-year{color:#e8edf0}
+:root[data-theme="dark"] .team-card li{border-color:var(--line)}
+:root[data-theme="dark"] .team-card li small,
+:root[data-theme="dark"] .card a{color:#ff987b}
+:root[data-theme="dark"] .charter-panel,
+:root[data-theme="dark"] .win-content{background:var(--white)}
+:root[data-theme="dark"] .win-tree:before,
+:root[data-theme="dark"] .win-content:before{background:#a9b7bf}
+:root[data-theme="dark"] .win-dot{box-shadow:0 0 0 2px #a9b7bf}
+@media(hover:hover) and (pointer:fine){
+.cursor-follower{position:fixed;top:0;left:0;z-index:1000;width:30px;height:30px;border:2px solid #e65b36;border-radius:50%;pointer-events:none;opacity:0;transform:translate3d(var(--cursor-x,-50%),var(--cursor-y,-50%),0) translate(-50%,-50%);transition:opacity .15s ease;box-shadow:0 0 0 5px #e65b3626}
+.cursor-follower:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#e65b36}
+.cursor-follower.is-visible{opacity:1}
 }

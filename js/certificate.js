@@ -1,17 +1,45 @@
 const out = document.getElementById('certOut'), status = document.getElementById('certStatus'), save = document.getElementById('certPrint'), cert = document.getElementById('certificate');
+const accessCodeInput = document.getElementById('accessCode');
+const accessCodeHash = '2e02b07e7be9a8ee7b86ae2f466ed3c32ae714eca0aecad8dc5e61c0e47a0e2c';
 const clean = s => s.trim().replace(/\s+/g, ' ');
-const reset = () => { save.disabled = true; cert.hidden = true; out.textContent = 'Your Name'; status.textContent = ''; };
+let accessCodeVerified = false, verificationRequest = 0;
+const reset = () => {
+  verificationRequest += 1;
+  accessCodeVerified = false;
+  save.disabled = true;
+  cert.hidden = true;
+  out.textContent = 'Your Name';
+  status.textContent = '';
+};
+const hashAccessCode = async code => {
+  if (!window.crypto || !window.crypto.subtle) throw new Error('Web Crypto is unavailable.');
+  const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+};
 document.getElementById('certName').addEventListener('input', reset);
-document.getElementById('collegeId').addEventListener('input', reset);
-document.getElementById('certForm').addEventListener('submit', e => {
+accessCodeInput.addEventListener('input', reset);
+document.getElementById('certForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = clean(document.getElementById('certName').value);
-  const collegeId = clean(document.getElementById('collegeId').value);
-  if (!collegeId.toLowerCase().startsWith('np')) {
-    reset();
-    status.textContent = 'College ID must start with NP to create a certificate.';
+  const accessCode = clean(accessCodeInput.value);
+  reset();
+  accessCodeInput.value = '';
+  const request = verificationRequest;
+  let submittedHash;
+  try {
+    submittedHash = await hashAccessCode(accessCode);
+  } catch (error) {
+    if (request !== verificationRequest) return;
+    console.error('Could not verify the certificate access code.', error);
+    status.textContent = 'Secure access-code verification is unavailable. Please email your president.';
     return;
   }
+  if (request !== verificationRequest) return;
+  if (submittedHash !== accessCodeHash) {
+    status.textContent = 'Invalid access code. Please contact your president if you need help.';
+    return;
+  }
+  accessCodeVerified = true;
   const list = CERTIFICATES.names;
   const match = list.length ? list.find(n => clean(n).toLowerCase() === name.toLowerCase()) : name;
   save.disabled = !match;
@@ -20,8 +48,7 @@ document.getElementById('certForm').addEventListener('submit', e => {
   status.textContent = match ? 'Certificate ready.' : name ? 'Name not found. Please contact your admin.' : 'Please enter your name.';
 });
 save.addEventListener('click', () => {
-  const collegeId = clean(document.getElementById('collegeId').value);
-  if (!collegeId.toLowerCase().startsWith('np') || save.disabled) return;
+  if (!accessCodeVerified || save.disabled) return;
   try {
     downloadCertificatePdf();
     status.textContent = 'Certificate PDF downloaded.';
