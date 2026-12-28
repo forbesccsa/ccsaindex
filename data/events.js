@@ -11,13 +11,6 @@ window.EVENTS = [
     "infoUrl": "ctf-yuddha.html"
   },
   {
-    "date": "Coming soon",
-    "title": "Inter-College CTF Competition",
-    "text": "Compete in cybersecurity challenges with students from other colleges. Register and let us know if you would like prior training to take part.",
-    "status": "upcoming",
-    "registrationUrl": "https://forms.gle/cJJxeFjnpE99SMmq9"
-  },
-  {
     "date": "May 2026",
     "title": "AI / ML Workshop",
     "text": "A one-day workshop on artificial intelligence and machine learning.",
