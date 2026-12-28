@@ -1,7 +1,7 @@
 /* Turns the files in data/ into page content.
    data-list="..." picks the list, data-limit="3" shows only the first 3. */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const event = e => `<article class="event"><div class="date">${esc(e.date)}</div><div><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div><span class="badge">${e.status === 'done' ? 'Completed' : 'Upcoming'}</span></article>`;
+const event = e => `<article class="event"><div class="date">${esc(e.date)}</div><div><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p>${e.infoUrl ? `<a class="event-register" href="${esc(e.infoUrl)}">EVENT INFO ↗</a>` : ''}${e.registrationUrl ? `<a class="event-register" href="${esc(e.registrationUrl)}" target="_blank" rel="noopener noreferrer">REGISTER / REQUEST PRIOR TRAINING ↗</a>` : ''}</div><span class="badge">${e.status === 'done' ? 'Completed' : 'Upcoming'}</span></article>`;
 const resource = r => `<article class="card"><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p>${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">Open website ↗</a>` : ''}</article>`;
 const lists = {
   upcoming: [() => EVENTS.filter(e => e.status !== 'done'), event],
