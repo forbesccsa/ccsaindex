@@ -335,6 +335,19 @@ footer a:hover{color:white}
 :root[data-theme="dark"] .win-tree:before,
 :root[data-theme="dark"] .win-content:before{background:#a9b7bf}
 :root[data-theme="dark"] .win-dot{box-shadow:0 0 0 2px #a9b7bf}
+.ctf-reveal-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ctf-reveal-poster{margin:0;border:1px solid var(--line);background:var(--white)}
+.ctf-reveal-poster img{display:block;width:100%;height:auto}
+.ctf-countdown-panel{padding:40px;background:var(--ink);color:#fff}
+.ctf-countdown-panel .big-title{font-size:clamp(38px,4.5vw,62px)}
+.ctf-countdown-panel>p{margin:22px 0;color:#d0d9dd;line-height:1.6}
+.ctf-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0 12px}
+.ctf-countdown>div{padding:16px 8px;text-align:center;background:#ffffff12;border:1px solid #ffffff30}
+.ctf-countdown span,.ctf-countdown small{display:block}
+.ctf-countdown span{font-size:clamp(24px,3vw,40px);font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.ctf-countdown small{margin-top:5px;color:#d0d9dd;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.ctf-countdown-panel .ctf-countdown-note{margin:0 0 24px;font-size:12px}
+@media(max-width:800px){.ctf-reveal-grid{grid-template-columns:1fr;gap:28px}.ctf-countdown-panel{padding:30px}}
 @media(hover:hover) and (pointer:fine){
 .cursor-follower{position:fixed;top:0;left:0;z-index:1000;width:30px;height:30px;border:2px solid #e65b36;border-radius:50%;pointer-events:none;opacity:0;transform:translate3d(var(--cursor-x,-50%),var(--cursor-y,-50%),0) translate(-50%,-50%);transition:opacity .15s ease;box-shadow:0 0 0 5px #e65b3626}
 .cursor-follower:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#e65b36}
